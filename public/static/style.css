@@ -590,7 +590,10 @@ html { scroll-behavior: smooth; }
 .site-header { transition: box-shadow .3s ease, background .3s ease; }
 .header-inner { transition: padding .3s ease; }
 .site-header .brand img { transition: height .3s ease, transform .3s ease; }
-.site-header.is-scrolled { background: rgba(244,241,229,.94); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); box-shadow: 0 8px 28px rgba(35,40,20,.12); }
+/* blur lives on a pseudo-element: backdrop-filter on the header itself would turn it into the containing block of the fixed mobile menu */
+.site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s ease; backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+.site-header.is-scrolled { background: rgba(244,241,229,.94); box-shadow: 0 8px 28px rgba(35,40,20,.12); }
+.site-header.is-scrolled::before { opacity: 1; }
 .site-header.is-scrolled .header-inner { padding-top: 8px; padding-bottom: 8px; }
 .nav-link { position: relative; }
 .nav-link::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
