@@ -1,22 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "webapp",
+  "name": "project-9b793748",
   "compatibility_date": "2026-11-23",
   "pages_build_output_dir": "./dist",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
+  "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "webapp-production",
-      "database_id": "local-placeholder-id"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "R2",
-      "bucket_name": "webapp-bucket"
+      "database_name": "project-9b793748-production",
+      "database_id": "3461313e-4861-4ada-87ae-481402ecd863"
     }
   ]
+  // R2 (logo upload + quote attachments) is optional: add "r2_buckets": [{ "binding": "R2", "bucket_name": "<bucket>" }]
+  // once the API token has R2 permission and the bucket exists.
 }

@@ -227,6 +227,10 @@ The platform includes:
 
 ## 🧭 Deployment Status & Roadmap
 
+**Live site:** https://project-9b793748.pages.dev (Cloudflare Pages, production branch `main`, D1 database `project-9b793748-production`).
+
+> R2 is not bound yet: the Cloudflare API token has no R2 permission, so logo upload and quote-request attachments are disabled on the live site (everything else works). To enable them, create an R2 bucket, add `"r2_buckets": [{ "binding": "R2", "bucket_name": "<bucket>" }]` to `wrangler.jsonc` and redeploy.
+
 The project notes describe a locally functional Cloudflare-compatible application using local D1 and R2 emulation. Public deployment remains subject to selecting and configuring the final Cloudflare hosting path.
 
 Items identified for future work include:

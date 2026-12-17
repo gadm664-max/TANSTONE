@@ -346,6 +346,7 @@ adminRoute.post('/settings/logo', async (c) => {
     if (!real || LOGO_TYPES[real] === undefined) {
       return c.redirect('/admin/settings?error=type')
     }
+    if (!c.env.R2) return c.redirect('/admin/settings?error=type')
     const key = `branding/logo-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${LOGO_TYPES[real]}`
     await c.env.R2.put(key, buf, { httpMetadata: { contentType: real } })
     await setSetting(c.env.DB, 'logo_url', `/assets/r2/${key}`)

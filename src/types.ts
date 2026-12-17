@@ -1,6 +1,6 @@
 export interface Bindings {
   DB: D1Database
-  R2: R2Bucket
+  R2?: R2Bucket // optional: only present when an R2 bucket is bound
 }
 
 export interface ProductCategory {

@@ -189,7 +189,7 @@ quoteRoute.post('/submit', async (c) => {
   let attachmentUrl: string | null = null
   const file = body.attachment as File | undefined
   if (file && typeof file === 'object' && 'arrayBuffer' in file && file.size > 0) {
-    if (file.size > ATTACHMENT_MAX_BYTES || !ATTACHMENT_TYPES.has(file.type)) {
+    if (!c.env.R2 || file.size > ATTACHMENT_MAX_BYTES || !ATTACHMENT_TYPES.has(file.type)) {
       return c.redirect('/request-a-quote?error=attachment')
     }
     const key = `quote-attachments/${inquiryNumber}-${safeFileName(file.name)}`

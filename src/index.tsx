@@ -32,6 +32,7 @@ app.get('/assets/r2/*', async (c) => {
   const key = decodeURIComponent(c.req.path.replace('/assets/r2/', ''))
   // Only the public branding folder is served. Customer uploads (quote attachments) must never be public.
   if (!/^branding\/[A-Za-z0-9._-]+$/.test(key)) return c.notFound()
+  if (!c.env.R2) return c.notFound()
   const object = await c.env.R2.get(key)
   if (!object) return c.notFound()
   const type = object.httpMetadata?.contentType || ''
