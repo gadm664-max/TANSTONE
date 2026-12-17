@@ -1,4 +1,5 @@
-![Uploading image.png…]()
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/d282415a-3a19-4e50-9261-552bb432678e" />
+
 
 # TANSTONE
 ### Quarries, Aggregate & Mineral Technologies
