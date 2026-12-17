@@ -1,0 +1,8 @@
+/static/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/static/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/static/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/static/*
+  X-Content-Type-Options: nosniff
